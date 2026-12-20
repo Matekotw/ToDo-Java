@@ -3,7 +3,7 @@
 A desktop task board built with **JavaFX** and **MaterialFX**. You can add tasks, move them through statuses, comment on them, and keep everything saved between sessions.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Matekotw/scr-todo-java/HEAD/1a.png" width="720" alt="Main window with task cards" />
+  <img src="docs/screenshots/1a.png" width="720" alt="Main window with task cards" />
 </p>
 
 ## Features
@@ -19,10 +19,10 @@ A desktop task board built with **JavaFX** and **MaterialFX**. You can add tasks
 ## Screenshots
 
 <p>
-  <img src="https://raw.githubusercontent.com/Matekotw/scr-todo-java/HEAD/2.png" width="49%" alt="ToDo-Java screenshot 2" />
-  <img src="https://raw.githubusercontent.com/Matekotw/scr-todo-java/HEAD/3a.png" width="49%" alt="ToDo-Java screenshot 3" />
-  <img src="https://raw.githubusercontent.com/Matekotw/scr-todo-java/HEAD/4a.png" width="49%" alt="ToDo-Java screenshot 4" />
-  <img src="https://raw.githubusercontent.com/Matekotw/scr-todo-java/HEAD/5a.png" width="49%" alt="ToDo-Java screenshot 5" />
+  <img src="docs/screenshots/2.png" width="49%" alt="ToDo-Java screenshot 2" />
+  <img src="docs/screenshots/3a.png" width="49%" alt="ToDo-Java screenshot 3" />
+  <img src="docs/screenshots/4a.png" width="49%" alt="ToDo-Java screenshot 4" />
+  <img src="docs/screenshots/5a.png" width="49%" alt="ToDo-Java screenshot 5" />
 </p>
 
 ## Tech stack
