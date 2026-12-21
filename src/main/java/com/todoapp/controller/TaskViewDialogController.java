@@ -4,6 +4,7 @@ import com.todoapp.dto.TaskDTO;
 import com.todoapp.exceptions.CommentLengthExceededException;
 import com.todoapp.exceptions.EmptyTaskTitleException;
 import com.todoapp.exceptions.InvalidTaskTitleException;
+import com.todoapp.validation.TaskValidator;
 import io.github.palexdev.materialfx.controls.MFXComboBox;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import javafx.fxml.FXML;
@@ -62,7 +63,7 @@ public class TaskViewDialogController {
     private void handleAddComment() {
         String comment = commentField.getText();
         try {
-            validateComment(comment);  // Validate comment length
+            TaskValidator.validateComment(comment);  // Validate comment length
 
             if (!comment.isEmpty()) {
                 task.addComment(comment);
@@ -77,7 +78,7 @@ public class TaskViewDialogController {
     @FXML
     private void handleUpdate() {
         try {
-            validateTaskTitle(taskTitleField.getText());  // Validate task title
+            TaskValidator.validateTaskTitle(taskTitleField.getText());  // Validate task title
 
             // Update task details
             task.setTitle(taskTitleField.getText());
@@ -115,22 +116,6 @@ public class TaskViewDialogController {
         alert.setHeaderText("Validation Error");
         alert.setContentText(errorMessage);
         alert.showAndWait();
-    }
-
-    private void validateTaskTitle(String title) throws InvalidTaskTitleException, EmptyTaskTitleException {
-        if (title == null || title.trim().isEmpty()) {
-            throw new EmptyTaskTitleException("Task title cannot be empty or null.");
-        }
-
-        if (!title.matches("[a-zA-Z0-9 ]+")) {  // Only allows letters, numbers, and spaces
-            throw new InvalidTaskTitleException("Task title contains invalid characters.");
-        }
-    }
-
-    private void validateComment(String comment) throws CommentLengthExceededException {
-        if (comment.length() > 100) {
-            throw new CommentLengthExceededException("Comment length cannot exceed 100 characters.");
-        }
     }
 }
 
