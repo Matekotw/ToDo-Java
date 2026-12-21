@@ -1,5 +1,7 @@
 # ToDo-Java
 
+[![CI](https://github.com/Matekotw/ToDo-Java/actions/workflows/ci.yml/badge.svg)](https://github.com/Matekotw/ToDo-Java/actions/workflows/ci.yml)
+
 A desktop task board built with **JavaFX** and **MaterialFX**. You can add tasks, move them through statuses, comment on them, and keep everything saved between sessions.
 
 <p align="center">
@@ -34,15 +36,25 @@ A desktop task board built with **JavaFX** and **MaterialFX**. You can add tasks
 
 ## Getting started
 
-**Requirements:** JDK 21+ and Gradle.
+**Requirements:** JDK 21. Gradle is downloaded by the included wrapper.
 
 ```bash
 git clone https://github.com/Matekotw/ToDo-Java.git
 cd ToDo-Java
-gradle run
+./gradlew run
 ```
 
+On Windows use `gradlew.bat` instead of `./gradlew`.
+
 You can also open the folder in **IntelliJ IDEA** and run the Gradle task `application > run`.
+
+## Tests
+
+```bash
+./gradlew test
+```
+
+JUnit 5 tests cover the validation rules and saving/loading tasks. They use a temporary folder, so your own `~/.todoapp` is never touched. GitHub Actions runs the build and tests on every push to `main` and on pull requests.
 
 ## Project structure
 
@@ -52,6 +64,7 @@ src/main/java/com/todoapp/
 ├── TaskStorage.java           # app data folder (~/.todoapp)
 ├── controller/                # FXML controllers: board, card, add/view dialogs
 ├── dto/                       # TaskDTO, TaskList (load/save)
+├── validation/                # title and comment rules
 └── exceptions/                # validation exceptions
 src/main/resources/com/todoapp/ # FXML views and CSS styles
 ```

@@ -2,6 +2,7 @@ package com.todoapp.controller;
 
 import com.todoapp.exceptions.EmptyTaskTitleException;
 import com.todoapp.exceptions.InvalidTaskTitleException;
+import com.todoapp.validation.TaskValidator;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -29,7 +30,7 @@ public class TaskAddDialogController {
         String description = taskDescriptionField.getText();
 
         try {
-            validateTaskTitle(title);  // Validate task title
+            TaskValidator.validateTaskTitle(title);  // Validate task title
 
             mainController.addTaskFromDialog(title, description);
             closeDialog();
@@ -56,16 +57,6 @@ public class TaskAddDialogController {
         alert.setHeaderText("Validation Error");
         alert.setContentText(errorMessage);
         alert.showAndWait();
-    }
-
-    private void validateTaskTitle(String title) throws InvalidTaskTitleException, EmptyTaskTitleException {
-        if (title == null || title.trim().isEmpty()) {
-            throw new EmptyTaskTitleException("Task title cannot be empty or null.");
-        }
-
-        if (!title.matches("[a-zA-Z0-9 ]+")) {  // Only allows letters, numbers, and spaces
-            throw new InvalidTaskTitleException("Task title contains invalid characters.");
-        }
     }
 }
 

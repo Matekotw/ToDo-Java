@@ -1,4 +1,4 @@
-module com.tutorialseu.todoapp {
+module com.todoapp {
     requires javafx.controls;
     requires javafx.fxml;
     requires MaterialFX;
